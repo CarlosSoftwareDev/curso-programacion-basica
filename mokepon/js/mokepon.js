@@ -1,5 +1,7 @@
 let ataqueJugador
 let ataqueEnemigo
+let vidasJugador = 3
+let vidasEnemigo = 3
 
 function iniciarJuego() {
     let botonMascotaJugador = document.getElementById('boton-seleccionar-mascota') 
@@ -74,16 +76,27 @@ function ataqueAleatorioEnemigo() {
 }
 
 function combate() {
+    let spanVidasJugador = document.getElementById('vidas-jugador')
+    let spanVidasEnemigo = document.getElementById('vidas-enemigo')
+
     if(ataqueEnemigo == ataqueJugador) {
         crearMensaje("EMPATE")
     } else if(ataqueJugador == 'FUEGO 🔥' && ataqueEnemigo == 'TIERRA 🌱') {
         crearMensaje("GANASTE")
+        vidasEnemigo = parseInt(spanVidasEnemigo.innerHTML) - 1
+        spanVidasEnemigo.innerHTML = vidasEnemigo
     } else if(ataqueJugador == 'AGUA 💧' && ataqueEnemigo == 'FUEGO 🔥') {
         crearMensaje("GANASTE")
+        vidasEnemigo = parseInt(spanVidasEnemigo.innerHTML) - 1
+        spanVidasEnemigo.innerHTML = vidasEnemigo
     } else if(ataqueJugador == 'TIERRA 🌱' && ataqueEnemigo == 'AGUA 💧') {
         crearMensaje("GANASTE")
+        vidasEnemigo = parseInt(spanVidasEnemigo.innerHTML) - 1
+        spanVidasEnemigo.innerHTML = vidasEnemigo
     } else {
         crearMensaje("PERDISTE")
+        vidasJugador = parseInt(spanVidasJugador.innerHTML) - 1
+        spanVidasJugador.innerHTML = vidasJugador
     }
 }
 
