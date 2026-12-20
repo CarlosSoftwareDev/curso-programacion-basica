@@ -30,7 +30,9 @@ function seleccionarMascotaJugador() {
         spanMascotaJugador.innerHTML = 'Ratigueya'
     } else {
         crearMensaje('Selecciona una mascota')
+        return
     }
+    seleccionarMascotaEnemigo()
 }
 
 function seleccionarMascotaEnemigo() {
@@ -98,6 +100,18 @@ function combate() {
         vidasJugador = parseInt(spanVidasJugador.innerHTML) - 1
         spanVidasJugador.innerHTML = vidasJugador
     }
+    
+    revisarVidas()
+}
+
+function revisarVidas() {
+    if (vidasEnemigo == 0) {
+        //GANAMOS
+        crearMensajeFinal("FELICIDADES! GANASTE 🎉")
+    } else if (vidasJugador == 0) {
+        //PERDIMOS
+        crearMensajeFinal("LO SIENTO, PERDISTE 😢")
+    }
 }
 
 function crearMensaje(resultado) {
@@ -106,6 +120,14 @@ function crearMensaje(resultado) {
 
     let parrafo = document.createElement('p')
     parrafo.innerHTML = 'Tu mascota atacó con ' + ataqueJugador + ', la mascota del enemigo atacó con ' + ataqueEnemigo + ' - ' + resultado
+    sectionMensajes.appendChild(parrafo)
+}
+
+function crearMensajeFinal(resultadoFinal) {
+    let sectionMensajes = document.getElementById('mensajes')
+
+    let parrafo = document.createElement('p')
+    parrafo.innerHTML = resultadoFinal
     sectionMensajes.appendChild(parrafo)
 }
 
