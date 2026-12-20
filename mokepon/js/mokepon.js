@@ -13,6 +13,9 @@ function iniciarJuego() {
     botonAgua.addEventListener('click', ataqueAgua)
     let botonTierra = document.getElementById('boton-tierra')
     botonTierra.addEventListener('click', ataqueTierra)
+
+    let botonReiniciar = document.getElementById('boton-reiniciar')
+    botonReiniciar.addEventListener('click', reiniciarJuego)
 }
 
 function seleccionarMascotaJugador() {
@@ -21,7 +24,6 @@ function seleccionarMascotaJugador() {
     let inputRatigueya = document.getElementById('ratigueya')
     let spanMascotaJugador = document.getElementById('mascota-jugador')
 
-    
     if (inputHipodoge.checked) {
         spanMascotaJugador.innerHTML = 'Hipodoge'
     } else if (inputCapipepo.checked) {
@@ -29,10 +31,15 @@ function seleccionarMascotaJugador() {
     } else if (inputRatigueya.checked) {
         spanMascotaJugador.innerHTML = 'Ratigueya'
     } else {
-        crearMensaje('Selecciona una mascota')
+        alert('Selecciona una mascota')
         return
     }
+
     seleccionarMascotaEnemigo()
+
+    document.getElementById('boton-fuego').disabled = false
+    document.getElementById('boton-agua').disabled = false
+    document.getElementById('boton-tierra').disabled = false
 }
 
 function seleccionarMascotaEnemigo() {
@@ -128,7 +135,19 @@ function crearMensajeFinal(resultadoFinal) {
 
     let parrafo = document.createElement('p')
     parrafo.innerHTML = resultadoFinal
+
     sectionMensajes.appendChild(parrafo)
+
+    let botonFuego = document.getElementById('boton-fuego')
+    botonFuego .disabled = true
+    let botonAgua = document.getElementById('boton-agua')
+    botonAgua.disabled = true
+    let botonTierra = document.getElementById('boton-tierra')
+    botonTierra.disabled = true
+}
+
+function reiniciarJuego() {
+    location.reload()
 }
 
 function aleatorio(min, max) {
