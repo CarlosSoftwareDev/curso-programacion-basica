@@ -1,5 +1,7 @@
 body {
     margin: 0;
+    background-color: #c4b5fd;
+    color: #1e293b;
 }
 
 .titulo {
@@ -16,3 +18,103 @@ body {
     align-items: center;
     min-height: 100vh;
 }
+
+.tarjeta-de-mokepon {
+    width: 180px;
+    height: 100px;
+    padding: 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    border: 2px solid;
+    border-radius: 16px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+/* Hipodoge - Agua */
+label[for="hipodoge"] {
+    background: #bae6fd;
+    border-color: #0284c7;
+    color: #075985;
+}
+
+label[for="hipodoge"]::before {
+    content: "💧";
+    font-size: 32px;
+}
+
+/* Capipepo - Tierra */
+label[for="capipepo"] {
+    background: #bbf7d0;
+    border-color: #16a34a;
+    color: #166534;
+}
+
+label[for="capipepo"]::before {
+    content: "🌱";
+    font-size: 32px;
+}
+
+/* Ratigueya - Fuego */
+label[for="ratigueya"] {
+    background: #fed7aa;
+    border-color: #ea580c;
+    color: #9a3412;
+}
+
+label[for="ratigueya"]::before {
+    content: "🔥";
+    font-size: 32px;
+}
+
+/* Efecto al pasar el mouse */
+.tarjeta-de-mokepon:hover {
+    transform: scale(1.05);
+}
+
+/* Tarjeta seleccionada */
+.tarjeta-de-mokepon:has(+ input:checked) {
+    outline: 3px solid #0f766e;
+    outline-offset: 3px;
+}
+
+#boton-seleccionar-mascota {
+    background-color: #0f766e;
+    color: white;
+
+    width: 220px;
+    height: 48px;
+    padding: 8px 16px;
+    margin: 16px 0;
+
+    border: 2px solid #134e4a;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 #134e4a;
+
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+#boton-seleccionar-mascota:hover {
+    background-color: #115e59;
+}
+
+#boton-seleccionar-mascota:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
